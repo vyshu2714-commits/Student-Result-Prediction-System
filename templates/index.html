@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Result Prediction</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🎓 Student Result Prediction System</h1>
+
+      <form action="/predict" method="POST">
+        <label>Study Hours</label>
+        <input
+          type="number"
+          name="study_hours"
+          step="0.1"
+          min="0"
+          max="24"
+          required
+        />
+
+        <label>Attendance (%)</label>
+        <input type="number" name="attendance" min="0" max="100" required />
+
+        <label>Previous Marks</label>
+        <input type="number" name="previous_marks" min="0" max="100" required />
+
+        <label>Assignments Completed</label>
+        <input type="number" name="assignments" min="0" max="10" required />
+
+        <label>Sleep Hours</label>
+        <input
+          type="number"
+          name="sleep_hours"
+          step="0.1"
+          min="0"
+          max="12"
+          required
+        />
+
+        <button type="submit">Predict Result</button>
+      </form>
+
+      <br />
+
+      <a href="/history">
+        <button>View Prediction History</button>
+      </a>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

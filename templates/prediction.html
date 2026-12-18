@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prediction Result</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Prediction Result</h1>
+
+      {% if prediction == "PASS" %}
+      <h2 style="color: green">🎉 Student is likely to PASS</h2>
+      {% else %}
+      <h2 style="color: red">❌ Student is likely to FAIL</h2>
+      {% endif %}
+
+      <hr />
+
+      <h3>Entered Details</h3>
+
+      <table border="1" cellpadding="10" cellspacing="0">
+        <tr>
+          <th>Study Hours</th>
+          <td>{{ study_hours }}</td>
+        </tr>
+
+        <tr>
+          <th>Attendance</th>
+          <td>{{ attendance }}%</td>
+        </tr>
+
+        <tr>
+          <th>Previous Marks</th>
+          <td>{{ previous_marks }}</td>
+        </tr>
+
+        <tr>
+          <th>Assignments</th>
+          <td>{{ assignments }}</td>
+        </tr>
+
+        <tr>
+          <th>Sleep Hours</th>
+          <td>{{ sleep_hours }}</td>
+        </tr>
+      </table>
+
+      <br />
+
+      <a href="/">
+        <button>Predict Another Student</button>
+      </a>
+
+      <a href="/history">
+        <button>View History</button>
+      </a>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

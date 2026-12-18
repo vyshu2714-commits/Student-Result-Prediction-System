@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prediction History</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Prediction History</h1>
+
+      {% if records %}
+
+      <table>
+        <tr>
+          <th>Study Hours</th>
+          <th>Attendance (%)</th>
+          <th>Previous Marks</th>
+          <th>Assignments</th>
+          <th>Sleep Hours</th>
+          <th>Prediction</th>
+        </tr>
+
+        {% for row in records %}
+
+        <tr>
+          <td>{{ row["Study Hours"] }}</td>
+          <td>{{ row["Attendance"] }}</td>
+          <td>{{ row["Previous Marks"] }}</td>
+          <td>{{ row["Assignments"] }}</td>
+          <td>{{ row["Sleep Hours"] }}</td>
+          <td>
+            {% if row["Prediction"] == "PASS" %}
+            <span style="color: green; font-weight: bold"> PASS </span>
+            {% else %}
+            <span style="color: red; font-weight: bold"> FAIL </span>
+            {% endif %}
+          </td>
+        </tr>
+
+        {% endfor %}
+      </table>
+
+      {% else %}
+
+      <h3>No prediction history available.</h3>
+
+      {% endif %}
+
+      <br /><br />
+
+      <a href="/">
+        <button>← Back to Home</button>
+      </a>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
